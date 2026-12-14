@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="CLIP AI - crea clip dai tuoi video direttamente sul telefono">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CLIP AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#292929;--muted:#a3a3a3;--accent:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:680px;margin:auto;padding:22px 16px 40px}.brand{font-size:30px;font-weight:850;letter-spacing:-1.5px}.brand span{color:var(--accent)}
+.sub{color:var(--muted);margin:2px 0 22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+h2{font-size:16px;margin:0 0 12px;color:var(--accent);letter-spacing:.3px}
+button,.filebtn{border:0;border-radius:12px;padding:14px 16px;background:var(--accent);color:#100c19;font-weight:750;font-size:15px;width:100%;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#27232f;color:#eee;border:1px solid #494052}
+input[type=file]{display:none}video{width:100%;max-height:300px;background:#000;border-radius:12px;margin-top:12px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}
+input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d0d0d;color:white;font-size:16px}
+.note,.status{font-size:13px;color:var(--muted);line-height:1.5}.status{white-space:pre-wrap;margin-top:12px;color:#ddd}
+.progress{height:7px;background:#292929;border-radius:99px;overflow:hidden;margin-top:10px;display:none}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.links a{display:block;color:#c4b5fd;padding:8px 0;word-break:break-all}.pill{display:inline-block;font-size:11px;padding:5px 8px;border:1px solid #4a3b66;border-radius:99px;color:#c4b5fd;margin-left:6px}
+footer{color:#777;font-size:12px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body><main>
+<div class="brand">CLIP<span> AI</span><span class="pill">BETA</span></div>
+<div class="sub">Taglia i tuoi video. Tutto sul telefono.</div>
+<section class="panel">
+<h2>1 · SCEGLI IL VIDEO</h2>
+<label class="filebtn" for="videoFile" style="text-align:center">＋ Scegli un video</label>
+<input id="videoFile" type="file" accept="video/*">
+<div id="fileInfo" class="note">Seleziona un video dalla memoria del telefono.</div>
+<video id="preview" controls playsinline hidden></video>
+</section>
+<section class="panel">
+<h2>2 · MODALITÀ MANUALE</h2>
+<div class="row">
+<div><label for="start">Inizio (secondi)</label><input id="start" type="number" min="0" step=".1" value="0"></div>
+<div><label for="end">Fine (secondi)</label><input id="end" type="number" min="0" step=".1" value="10"></div>
+</div>
+<button id="manual" style="margin-top:14px" disabled>Crea clip manuale</button>
+</section>
+<section class="panel">
+<h2>3 · MODALITÀ AUTOMATICA</h2>
+<div class="note">Divide il video in 3 segmenti uguali e li esporta separatamente. Non sceglie ancora i momenti migliori con intelligenza artificiale.</div>
+<button id="auto" style="margin-top:14px" disabled>Genera 3 clip</button>
+</section>
+<section class="panel">
+<h2>ESPORTAZIONE</h2>
+<div id="status" class="status">Pronto. Scegli un video per iniziare.</div>
+<div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+<div id="downloads" class="links"></div>
+</section>
+<section class="panel">
+<h2>COME FUNZIONA</h2>
+<div class="note">I video vengono elaborati nel browser sul dispositivo. Per il motore di taglio serve una connessione internet al primo avvio. I file selezionati non vengono caricati su un server da questa app. L'elaborazione di video lunghi può richiedere memoria e tempo.</div>
+</section>
+<footer>CLIP AI · Prototipo gratuito · Android</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

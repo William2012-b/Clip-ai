@@ -1,0 +1,21 @@
+CLIP AI - prototipo PWA per Android
+
+IMPORTANTE:
+- Questa è una web app installabile (PWA), non un APK.
+- Per installarla come app, i file devono essere pubblicati su un hosting HTTPS. Aprire index.html direttamente dal file manager non basta per installare la PWA.
+- Per la versione più semplice puoi pubblicare la cartella su un hosting statico HTTPS, ad esempio GitHub Pages o Netlify.
+- Poi apri l'indirizzo con Chrome su Samsung, menu ⋮ > Aggiungi a schermata Home / Installa app.
+
+Funzioni presenti:
+- selezione video dal dispositivo;
+- anteprima;
+- taglio manuale tramite secondi iniziali/finali;
+- suddivisione in 3 parti uguali;
+- esportazione MP4 tramite FFmpeg.wasm nel browser.
+
+Limiti:
+- il motore FFmpeg viene scaricato da CDN al primo utilizzo: serve internet;
+- i file video sono elaborati localmente nel browser, non inviati a un server dall'app;
+- video molto lunghi o grandi possono esaurire la memoria del telefono;
+- la modalità automatica divide in parti uguali e NON usa ancora AI per individuare i momenti più interessanti;
+- per ora non include sottotitoli automatici o conversione automatica 9:16.
