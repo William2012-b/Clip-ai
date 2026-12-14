@@ -20,7 +20,16 @@ async function getEngine(){
     setStatus("Caricamento motore video… Al primo avvio potrebbe volerci qualche minuto.");
     const engine=new FFmpeg();
     const workerURL = "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/worker.js";
+const workerURL = await toBlobURL(
+  "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/worker.js",
+  "text/javascript"
+);
+
 await engine.load({
+  classWorkerURL: workerURL,
+  coreURL: await toBlobURL(base + "/ffmpeg-core.js", "text/javascript"),
+  wasmURL: await toBlobURL(base + "/ffmpeg-core.wasm", "application/wasm")
+});
   classWorkerURL: await toBlobURL(workerURL, "text/javascript"),
   coreURL: await toBlobURL(base + "/ffmpeg-core.js", "text/javascript"),
   wasmURL: await toBlobURL(base + "/ffmpeg-core.wasm", "application/wasm")
