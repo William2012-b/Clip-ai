@@ -19,7 +19,12 @@ async function getEngine(){
   loading=(async()=>{
     setStatus("Caricamento motore video… Al primo avvio potrebbe volerci qualche minuto.");
     const engine=new FFmpeg();
-    engine.on("progress",({progress})=>{$("bar").style.width=Math.max(0,Math.min(100,progress*100))+"%";});
+    const workerURL = "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/worker.js";
+await engine.load({
+  classWorkerURL: await toBlobURL(workerURL, "text/javascript"),
+  coreURL: await toBlobURL(base + "/ffmpeg-core.js", "text/javascript"),
+  wasmURL: await toBlobURL(base + "/ffmpeg-core.wasm", "application/wasm")
+});
     const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
     await engine.load({coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm")});
     ffmpeg=engine; return engine;
